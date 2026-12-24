@@ -1,0 +1,6 @@
+{
+  "name": "Pilates na Parede — Fernanda Martins",
+  "description": "Avaliação personalizada de 1 minuto para montar seu plano de Pilates na Parede de 30 dias em casa, sem equipamentos, guiado por Fernanda Martins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+:root {
+  --radius: 1rem;
+  --background: #f8fafc;
+  --foreground: #020617;
+  --title: #020617;
+  --card: #ffffff;
+  --card-foreground: #020617;
+  --popover: #ffffff;
+  --popover-foreground: #020617;
+  --primary: #7f1395;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #020617;
+  --muted: #e1e7ef;
+  --muted-foreground: #65758b;
+  --accent: #faedfd;
+  --accent-foreground: #6c107e;
+  --destructive: #ef4343;
+  --destructive-foreground: #ffffff;
+  --border: #e1e7ef;
+  --input: #e1e7ef;
+  --ring: #7f1395;
+  --comparison-before: #f50029;
+  --comparison-before-soft: #feecef;
+  --comparison-goal: #00bd4f;
+  --comparison-goal-soft: #edfcf4;
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-title: var(--title);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  to {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 0%, transparent);
+    transform: scale(1.02);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pulse {
+    animation: none;
+  }
+}
+
+.funnel-prose {
+  color: var(--foreground);
+  overflow-wrap: break-word;
+  word-break: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.metric-subtitle .funnel-prose {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.funnel-prose h1,
+.funnel-prose h2,
+.funnel-prose h3,
+.funnel-prose h4 {
+  color: var(--title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.funnel-prose h3 {
+  font-size: 1.25rem;
+}
+
+.funnel-prose p {
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+.funnel-prose p + p,
+.funnel-prose h2 + p,
+.funnel-prose p + h2 {
+  margin-top: 0.5rem;
+}
+
+.funnel-prose strong,
+.funnel-prose b {
+  font-weight: 700;
+}
+
+.funnel-prose em {
+  font-style: italic;
+}
+
+.funnel-prose u {
+  text-decoration: underline;
+}
+
+.funnel-prose ul,
+.funnel-prose ol {
+  padding-left: 1.25rem;
+  list-style: outside;
+}
+
+.funnel-prose ol {
+  list-style: decimal;
+}
+
+.funnel-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.ql-align-center {
+  text-align: center;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+.funnel-option-label p {
+  color: var(--foreground);
+  font-size: 0.95rem;
+}
+
+.funnel-option-label p:first-child {
+  font-weight: 600;
+}
+
+.funnel-option-label p:nth-child(n + 2) {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.comparison-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  display: grid;
+}
+
+.comparison-column {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 20px;
+  flex-direction: column;
+  min-width: 0;
+  padding: 6px 10px 10px;
+  display: flex;
+}
+
+.comparison-before {
+  --comparison-color: var(--comparison-before);
+  --comparison-soft: var(--comparison-before-soft);
+}
+
+.comparison-goal {
+  --comparison-color: var(--comparison-goal);
+  --comparison-soft: var(--comparison-goal-soft);
+}
+
+.comparison-photo {
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  width: 100%;
+}
+
+.comparison-label {
+  background: var(--comparison-soft);
+  text-align: center;
+  border-radius: 999px;
+  align-self: center;
+  width: 80%;
+  margin: 6px 0 10px;
+  padding: 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.comparison-description {
+  text-align: center;
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.comparison-description .funnel-prose {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.comparison-meter {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  display: flex;
+}
+
+.comparison-track {
+  background: var(--muted);
+  border-radius: 999px;
+  flex: 1;
+  height: 8px;
+  position: relative;
+}
+
+.comparison-fill {
+  border-radius: inherit;
+  background: var(--comparison-color);
+  height: 100%;
+  transition: width 1s ease-out;
+}
+
+.comparison-dot {
+  border: 3px solid var(--border);
+  background: var(--card);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  transition: left 1s ease-out;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.comparison-percent {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.comparison-callout {
+  background: var(--comparison-soft);
+  border-radius: 12px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  display: flex;
+}
+
+.comparison-callout svg {
+  width: 24px;
+  height: 32px;
+  color: var(--comparison-color);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.comparison-callout .funnel-prose {
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.comparison-callout strong {
+  color: var(--comparison-color);
+}
+
+@media (width <= 400px) {
+  .comparison-grid {
+    gap: 8px;
+  }
+
+  .comparison-column {
+    padding: 4px 6px 8px;
+  }
+
+  .comparison-description .funnel-prose {
+    font-size: 0.875rem;
+  }
+
+  .comparison-callout {
+    gap: 4px;
+    padding: 8px 5px;
+  }
+
+  .comparison-callout svg {
+    width: 18px;
+  }
+
+  .comparison-callout .funnel-prose {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-fill,
+  .comparison-dot {
+    transition: none;
+  }
+}
+
+/* Custom slider matching Radix Slider appearance in original funnel */
+input[type="range"].funnel-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].funnel-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+input[type="range"].funnel-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
